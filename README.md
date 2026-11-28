@@ -14,6 +14,8 @@ I chose the Sol 6.x series because I’ve found it strong at both developing pro
 
 **[Sol_rev](https://www.agensi.io/skills/sol-rev)** keeps the current chat model as the Main agent and assigns two separate GPT-6.2 Sol agents to computational checking and mathematical or implementation review. Proof reviews add a third Sol agent for neuro-symbolic verification. Reviewers first work independently on a fixed proof or code version. They can ask for clarification; unclear objections receive constructive question-and-answer exchanges. The Main agent resolves objections, repairs the proof or implementation, and requests fresh review of changed steps. Any additional review roles remain required.
 
+In both skills, the lead model explicitly requests `medium` reasoning effort for each routine GPT-6.2 Sol check and `max` for difficult derivations or adversarial reviews. You can override the effort, and the lead model reports the setting requested for each subagent.
+
 **[Sol-Pro](plugins/sol-pro/)** connects a chat to a service requesting GPT-6.2 Sol in Pro mode with max reasoning effort. Its philosophy is explicit delegation: pass the work and instructions, use tools when needed, and record the response IDs and estimated costs. The [server source](sol-pro/server/) shows how calls are made.
 
 
