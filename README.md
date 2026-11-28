@@ -2,7 +2,7 @@
 
 Two skills for mathematical work and two plugins for delegating proof and review tasks to GPT-6.2 Sol or GPT-6.2 Astra.
 
-The GitHub source for **General Math Helper** and **Sol_rev** is available to my invited collaborators. Both skills are available to other users on my [Agensi storefront](https://www.agensi.io/creators/leonardo-de-carlo). The **Sol-Pro** plugin and its server source are publicly available in this repository.
+The GitHub source for **General Math Helper** and **Sol_rev** is available to my invited collaborators. Both skills are available to other users on my [Agensi storefront](https://www.agensi.io/creators/leonardo-de-carlo). The **Sol-Pro** and **Astra-Pro** plugin packages and their server source are publicly available in this repository.
 
 ## Why Sol 6.x?
 
@@ -18,7 +18,7 @@ In both skills, the lead model explicitly requests `medium` reasoning effort for
 
 **[Sol-Pro](plugins/sol-pro/)** connects a chat to a service requesting GPT-6.2 Sol in Pro mode with max reasoning effort. Its philosophy is explicit delegation: pass the work and instructions, use tools when needed, and record the response IDs and estimated costs. The [server source](sol-pro/server/) shows how calls are made.
 
-**Astra-Pro** connects a chat to a service requesting GPT-6.2 Astra (`gpt-6.2-astra`) in Pro mode with `max` reasoning effort. Pass the research question, proof, or review brief along with the relevant instructions and sources. Astra-Pro uses tools when needed and reports response IDs and estimated model costs.
+**[Astra-Pro](plugins/astra-pro/)** connects a chat to a service requesting GPT-6.2 Astra (`gpt-6.2-astra`) in Pro mode with `max` reasoning effort. Pass the research question, proof, or review brief along with the relevant instructions and sources. Astra-Pro uses tools when needed and reports response IDs and estimated model costs. The [server source](astra-pro/server/) includes the MCP worker and smoke checks.
 
 
 ### Use them together
@@ -34,7 +34,7 @@ Either plugin can use instructions from selected skills and plugins. The chat fo
 
 The chat coordinates the review roles required by the selected skills and reports the model and reasoning settings requested for each agent.
 
-## API tools and Sol-Pro setup
+## API tools and setup
 
 Sol-Pro and Astra-Pro have the same default tools.
 
@@ -57,6 +57,10 @@ Sol-Pro uses your own OpenAI API key and API billing.
 Codex handles the setup and supplies the key as `OPENAI_API_KEY`, which Sol-Pro's code already reads. Sol-Pro does not automatically read your text file; Codex must complete the setup before you can use the plugin.
 
 The test and later API calls are billed to the API project associated with your key.
+
+### Set up Astra-Pro
+
+Deploy your own private copy of the [server](astra-pro/server/) and configure its OpenAI API key in the deployment's secret settings. Follow the [plugin setup guide](plugins/astra-pro/) to connect your chat to it.
 
 ## Invoke skills and plugins in chat
 
