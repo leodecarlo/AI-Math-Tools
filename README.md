@@ -1,6 +1,6 @@
 # OpenAI Math Tools
 
-Two skills for mathematical work and a plugin for delegating proof and review tasks to GPT-6.2 Sol.
+Two skills for mathematical work and two plugins for delegating proof and review tasks to GPT-6.2 Sol or GPT-6.2 Astra.
 
 The GitHub source for **General Math Helper** and **Sol_rev** is available to my invited collaborators. Both skills are available to other users on my [Agensi storefront](https://www.agensi.io/creators/leonardo-de-carlo). The **Sol-Pro** plugin and its server source are publicly available in this repository.
 
@@ -8,7 +8,7 @@ The GitHub source for **General Math Helper** and **Sol_rev** is available to my
 
 I chose the Sol 6.x series because I’ve found it strong at both developing proofs and spotting errors in mathematical arguments. At standard speed, my credits go a long way in the desktop app. The API rates also make it affordable for me to work through long proofs, reviews and even long terminal-coding tasks. See the [desktop credit rates](https://learn.chatgpt.com/docs/pricing#token-rates) and [API pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol#pricing).
 
-## The three tools
+## Skills and plugins
 
 **[General Math Helper](https://www.agensi.io/skills/general-math-helper)** sets standards for proofs, research, algorithms, and scientific code. Its philosophy is to make assumptions and derivations checkable, preserve the problem as stated, and match verification to uncertainty. Code should be readable, maintainable, stable, and efficient; convergence claims need justification. For hard or uncertain work, it delegates to independent GPT-6.2 Sol agents by default. Routine work stays lighter.
 
@@ -18,29 +18,35 @@ In both skills, the lead model explicitly requests `medium` reasoning effort for
 
 **[Sol-Pro](plugins/sol-pro/)** connects a chat to a service requesting GPT-6.2 Sol in Pro mode with max reasoning effort. Its philosophy is explicit delegation: pass the work and instructions, use tools when needed, and record the response IDs and estimated costs. The [server source](sol-pro/server/) shows how calls are made.
 
+**Astra-Pro** connects a chat to a service requesting GPT-6.2 Astra (`gpt-6.2-astra`) in Pro mode with `max` reasoning effort. Pass the research question, proof, or review brief along with the relevant instructions and sources. Astra-Pro uses tools when needed and reports response IDs and estimated model costs.
+
 
 ### Use them together
 
 
-You can ask your chat to use the skills while delegating a proof or review to Sol-Pro:
+You can ask your chat to use the skills while delegating a proof or review to Sol-Pro or Astra-Pro. For example:
 
 > Use General Math Helper and Sol_rev, and delegate this proof or review to Sol-Pro. Coordinate the independent checks required by the skills.
 
-Sol-Pro can use instructions from selected skills and plugins. The chat forwards those instructions, relevant references, exact hypotheses, proof version, and accessible sources along with the task. A proof already in the chat can be forwarded as text; a separate file is optional.
+Use `@Astra-Pro` in the same request to delegate to GPT-6.2 Astra.
+
+Either plugin can use instructions from selected skills and plugins. The chat forwards those instructions, relevant references, exact hypotheses, proof version, and accessible sources along with the task. A proof already in the chat can be forwarded as text; a separate file is optional.
 
 The chat coordinates the review roles required by the selected skills and reports the model and reasoning settings requested for each agent.
 
-## Configure Sol-Pro and available tools
+## API tools and Sol-Pro setup
 
-Sol-Pro uses your own OpenAI API key and API billing. The steps below explain how to connect your key.
+Sol-Pro and Astra-Pro have the same default tools.
 
 Web search, image generation, Code Interpreter, computer use, and apply patch are available by default; the chat handles computer and editing actions. File search needs searchable files. Skills supply instructions. Request hosted shell explicitly; it replaces Code Interpreter and can use native skills. MCP and tool search need separate connection setup.
 
-Sol-Pro reports response IDs and, when available, estimated model costs. Tool and container charges may be additional.
+Both plugins report response IDs and estimated model costs when available. Tool and container charges may be additional.
 
 Sol-Pro is [MIT licensed](LICENSE). The skill instructions are available through Agensi and in the private repository for collaborators.
 
-### Connect your API key
+### Connect your API key for Sol-Pro
+
+Sol-Pro uses your own OpenAI API key and API billing.
 
 1. Create a key on the [OpenAI API keys page](https://platform.openai.com/api-keys) and enable billing for its API project.
 2. Save the key in a private text file on your computer, for example `sol-pro-key.txt`. The file should contain only the key and stay outside this repository.
@@ -59,7 +65,7 @@ Once installed, type `$` for a skill or `@` for a plugin, then select its name f
 | Type | Examples |
 | --- | --- |
 | Skill | `$general-math-helper`, `$sol-rev` |
-| Plugin | `@Sol-Pro` |
+| Plugin | `@Sol-Pro`, `@Astra-Pro` |
 
 Add your request after selecting them. You can combine skills and plugins in the same message:
 
