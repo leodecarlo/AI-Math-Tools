@@ -2,19 +2,19 @@
 
 Two skills for mathematical work and two plugins for delegating proof and review tasks to GPT-6.2 Sol or GPT-6.2 Astra.
 
-The GitHub source for **General Math Helper** and **Sol_rev** is available to my invited collaborators. Both skills are available to other users on my [Agensi storefront](https://www.agensi.io/creators/leonardo-de-carlo). The **Sol-Pro** and **Astra-Pro** plugin packages and their server source are publicly available in this repository.
+The GitHub source for **Helper Math Computing** and **Rev Math Computing** is available to my invited collaborators. The [Agensi storefront](https://www.agensi.io/creators/leonardo-de-carlo) publishes its own versions of both skills. The **Sol-Pro** and **Astra-Pro** plugin packages and their server source are publicly available in this repository.
 
-## Why Sol 6.x?
+## Why Sol 6.x for Sol-Pro?
 
-I chose the Sol 6.x series because I’ve found it strong at both developing proofs and spotting errors in mathematical arguments. At standard speed, my credits go a long way in the desktop app. The API rates also make it affordable for me to work through long proofs, reviews and even long terminal-coding tasks. See the [desktop credit rates](https://learn.chatgpt.com/docs/pricing#token-rates) and [API pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol#pricing).
+I chose the Sol 6.x series for Sol-Pro because I’ve found it strong at both developing proofs and spotting errors in mathematical arguments. At standard speed, my credits go a long way in the desktop app. The API rates also make it affordable for me to work through long proofs, reviews and even long terminal-coding tasks. See the [desktop credit rates](https://learn.chatgpt.com/docs/pricing#token-rates) and [API pricing](https://developers.openai.com/api/docs/models/gpt-6.2-sol#pricing).
 
 ## Skills and plugins
 
-**[General Math Helper](https://www.agensi.io/skills/general-math-helper)** sets standards for proofs, research, algorithms, and scientific code. Its philosophy is to make assumptions and derivations checkable, preserve the problem as stated, and match verification to uncertainty. Code should be readable, maintainable, stable, and efficient; convergence claims need justification. For hard or uncertain work, it delegates to independent GPT-6.2 Sol agents by default. Routine work stays lighter.
+**[Helper Math Computing](https://www.agensi.io/skills/general-math-helper)** sets standards for proofs, research, algorithms, and scientific code. Its philosophy is to make assumptions and derivations checkable, preserve the problem as stated, and match verification to uncertainty. Code should be readable, maintainable, stable, and efficient; convergence claims need justification. For hard or uncertain work, it delegates to independent agents. Routine work stays lighter.
 
-**[Sol_rev](https://www.agensi.io/skills/sol-rev)** keeps the current chat model as the Main agent and assigns two separate GPT-6.2 Sol agents to computational checking and mathematical or implementation review. Proof reviews add a third Sol agent for neuro-symbolic verification. Reviewers first work independently on a fixed proof or code version. They can ask for clarification; unclear objections receive constructive question-and-answer exchanges. The Main agent resolves objections, repairs the proof or implementation, and requests fresh review of changed steps. Any additional review roles remain required.
+**[Rev Math Computing](https://www.agensi.io/skills/sol-rev)** keeps the current chat model as the Main agent and assigns two separate agents to computational checking and mathematical or implementation review. Proof reviews add a third agent for neuro-symbolic verification. Reviewers first work independently on a fixed proof or code version. They can ask for clarification; unclear objections receive constructive question-and-answer exchanges. The Main agent resolves objections, repairs the proof or implementation, and requests fresh review of changed steps. Any additional review roles remain required.
 
-In both skills, the lead model explicitly requests `medium` reasoning effort for each routine GPT-6.2 Sol check and `max` for difficult derivations or adversarial reviews. You can override the effort, and the lead model reports the setting requested for each subagent.
+Both skills use the session's active model and reasoning effort for delegated work. An explicit user request overrides the specified setting.
 
 **[Sol-Pro](plugins/sol-pro/)** connects a chat to a service requesting GPT-6.2 Sol in Pro mode with max reasoning effort. Its philosophy is explicit delegation: pass the work and instructions, use tools when needed, and record the response IDs and estimated costs. The [server source](sol-pro/server/) shows how calls are made.
 
@@ -26,7 +26,7 @@ In both skills, the lead model explicitly requests `medium` reasoning effort for
 
 You can ask your chat to use the skills while delegating a proof or review to Sol-Pro or Astra-Pro. For example:
 
-> Use General Math Helper and Sol_rev, and delegate this proof or review to Sol-Pro. Coordinate the independent checks required by the skills.
+> Use Helper Math Computing and Rev Math Computing, and delegate this proof or review to Sol-Pro. Coordinate the independent checks required by the skills.
 
 Use `@Astra-Pro` in the same request to delegate to GPT-6.2 Astra.
 
@@ -68,13 +68,13 @@ Once installed, type `$` for a skill or `@` for a plugin, then select its name f
 
 | Type | Examples |
 | --- | --- |
-| Skill | `$general-math-helper`, `$sol-rev` |
+| Skill | `$helper-math-computing`, `$rev-math-computing` |
 | Plugin | `@Sol-Pro`, `@Astra-Pro` |
 
 Add your request after selecting them. You can combine skills and plugins in the same message:
 
-> `$general-math-helper $sol-rev @Sol-Pro` Use these skills and delegate the following proof or review to Sol-Pro: …
+> `$helper-math-computing $rev-math-computing @Sol-Pro` Use these skills and delegate the following proof or review to Sol-Pro: …
 
 ## Future Sol 6.x releases
 
-When OpenAI releases a newer Sol 6.x model, replace GPT-6.2 Sol and its model ID (`gpt-6.2-sol`) with the new version in both skills and in Sol-Pro. Update your installed copies and redeploy your Sol-Pro server so it uses the new model.
+When you upgrade Sol-Pro to a newer Sol 6.x model, update its server's model ID and redeploy the server.
