@@ -1,4 +1,4 @@
-# OpenAI Math Tools
+# AI Math Tools
 
 Two skills for mathematical work and two plugins for delegating proof and review tasks to GPT-6.2 Sol or GPT-6.2 Astra.
 
