@@ -1,9 +1,11 @@
 ---
 name: sol-pro-cost-reporting
-description: "Use whenever Sol-Pro makes a GPT-6.2 Sol API call, so its cost is shown in the chat."
+description: "Use whenever Sol-Pro makes a GPT-6.2 Sol or GPT-6.1 Terra API call, so its cost is shown in the chat."
 ---
 
 # Report Sol-Pro call cost
+
+Set `model` to `gpt-6.1-terra` in `sol_pro_start` when the user requests Terra. Terra uses high reasoning effort. Otherwise keep the default GPT-6.2 Sol Pro at maximum effort. Set `tools_disabled` to `true` for a requested text-only trial. Report the model and effort returned by the service.
 
 After `sol_pro_start` or `sol_pro_continue`, use `sol_pro_get` as needed until that response reaches a final status. Report the response ID, final status, and `pricing.estimated_model_usd` in the chat. Label the amount **estimated model cost (USD)**. If that field is null or missing, say that the estimate is unavailable.
 

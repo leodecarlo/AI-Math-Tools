@@ -24,6 +24,8 @@ The skill files are available to invited collaborators. The [Agensi storefront](
 
 To use one during a review, name it in your request and specify its assignment. The main chat coordinates the review and forwards the relevant hypotheses, instructions and proof or code. Both plugins report response IDs and estimated model costs when available.
 
+Sol-Pro defaults to GPT-6.2 Sol Pro at maximum effort. To use GPT-6.1 Terra at high effort for one task, ask `@Sol-Pro` to use Terra 6.1. Add “disable API tools” for a text-only comparison. New calls keep the Sol default unless you choose Terra again.
+
 ## API tools and setup
 
 Sol-Pro and Astra-Pro have the same default tools.
