@@ -1,8 +1,8 @@
-# Sol-Pro plugin
+# Sol-Pro_Terra plugin
 
-This portable package connects your chat to your own Sol-Pro service. For everyday use, select `@Sol-Pro` and describe the work. See the [main guide](../../README.md) for setup, available tools, and examples.
+This portable package connects your chat to your own Sol-Pro_Terra service. For everyday use, select `@Sol-Pro_Terra` and describe the work. See the [main guide](../../README.md) for setup, available tools, and examples.
 
-Sol is the default. To run a text-only trial, ask `@Sol-Pro` to use Terra 6.1 at high effort with API tools disabled. The corresponding `sol_pro_start` arguments are `model: "gpt-6.1-terra"` and `tools_disabled: true`. Omit both to use GPT-6.2 Sol Pro at maximum effort with its usual tools. Use `sol_pro_get` to retrieve usage and the cost estimate.
+Sol is the default. To run a text-only trial, ask `@Sol-Pro_Terra` to use Terra 6.1 at high effort with API tools disabled. The corresponding `sol_pro_start` arguments are `model: "gpt-6.1-terra"` and `tools_disabled: true`. Omit both to use GPT-6.2 Sol Pro at maximum effort with its usual tools. Use `sol_pro_get` to retrieve usage and the cost estimate.
 
 Ask explicitly for hosted shell when needed; it replaces Code Interpreter for that task. MCP connections need separate setup.
 

@@ -20,33 +20,33 @@ The skill files are available to invited collaborators. The [Agensi storefront](
 
 ## Optional OpenAI plugins
 
-[Sol-Pro](plugins/sol-pro/) and [Astra-Pro](plugins/astra-pro/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro server](sol-pro/server/) and [Astra-Pro server](astra-pro/server/) implementations are included here.
+[Sol-Pro_Terra](plugins/sol-pro/) and [Astra-Pro](plugins/astra-pro/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro_Terra server](sol-pro/server/) and [Astra-Pro server](astra-pro/server/) implementations are included here.
 
 To use one during a review, name it in your request and specify its assignment. The main chat coordinates the review and forwards the relevant hypotheses, instructions and proof or code. Both plugins report response IDs and estimated model costs when available.
 
-Sol-Pro defaults to GPT-6.2 Sol Pro at maximum effort. To use GPT-6.1 Terra at high effort for one task, ask `@Sol-Pro` to use Terra 6.1. Add “disable API tools” for a text-only comparison. New calls keep the Sol default unless you choose Terra again.
+Sol-Pro_Terra defaults to GPT-6.2 Sol Pro at maximum effort. To use GPT-6.1 Terra at high effort for one task, ask `@Sol-Pro_Terra` to use Terra 6.1. Add “disable API tools” for a text-only comparison. New calls keep the Sol default unless you choose Terra again.
 
 ## API tools and setup
 
-Sol-Pro and Astra-Pro have the same default tools.
+Sol-Pro_Terra and Astra-Pro have the same default tools.
 
 Web search, image generation, Code Interpreter, computer use, and apply patch are available by default; the chat handles computer and editing actions. File search needs searchable files. Skills supply instructions. Request hosted shell explicitly; it replaces Code Interpreter and can use native skills. MCP and tool search need separate connection setup.
 
 Tool and container charges may be additional.
 
-Sol-Pro is [MIT licensed](LICENSE).
+Sol-Pro_Terra is [MIT licensed](LICENSE).
 
-### Connect your API key for Sol-Pro
+### Connect your API key for Sol-Pro_Terra
 
-Sol-Pro uses your own OpenAI API key and API billing.
+Sol-Pro_Terra uses your own OpenAI API key and API billing.
 
 1. Create a key on the [OpenAI API keys page](https://platform.openai.com/api-keys) and enable billing for its API project.
 2. Save the key in a private text file on your computer, for example `sol-pro-key.txt`. The file should contain only the key and stay outside this repository.
 3. Open this repository in Codex and send this request, replacing the placeholder with the full path to your file:
 
-> Set up my copy of Sol-Pro using the OpenAI API key saved in `<full path to sol-pro-key.txt>`. Read the key without displaying it, configure Sol-Pro to use it, and verify the connection with a short API call. Keep the key out of GitHub.
+> Set up my copy of Sol-Pro_Terra using the OpenAI API key saved in `<full path to sol-pro-key.txt>`. Read the key without displaying it, configure Sol-Pro_Terra to use it, and verify the connection with a short API call. Keep the key out of GitHub.
 
-Codex handles the setup and supplies the key as `OPENAI_API_KEY`, which Sol-Pro's code already reads. Sol-Pro does not automatically read your text file; Codex must complete the setup before you can use the plugin.
+Codex handles the setup and supplies the key as `OPENAI_API_KEY`, which Sol-Pro_Terra's code already reads. Sol-Pro_Terra does not automatically read your text file; Codex must complete the setup before you can use the plugin.
 
 The test and later API calls are billed to the API project associated with your key.
 

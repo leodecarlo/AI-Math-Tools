@@ -1,10 +1,10 @@
-# Sol-Pro server
+# Sol-Pro_Terra server
 
-Sol-Pro defaults to GPT-6.2 Sol in Pro mode with maximum reasoning effort. Select GPT-6.1 Terra for high reasoning effort on a single request.
+Sol-Pro_Terra defaults to GPT-6.2 Sol in Pro mode with maximum reasoning effort. Select GPT-6.1 Terra for high reasoning effort on a single request.
 
-## Use Sol-Pro
+## Use Sol-Pro_Terra
 
-Select `@Sol-Pro`, describe your task, and name any skills or sources you want included. Your chat passes the relevant instructions and material, coordinates the work, and returns the result with response IDs and estimated model costs.
+Select `@Sol-Pro_Terra`, describe your task, and name any skills or sources you want included. Your chat passes the relevant instructions and material, coordinates the work, and returns the result with response IDs and estimated model costs.
 
 ## Select the model
 
@@ -34,18 +34,18 @@ File search needs files prepared for searching. Selected skill instructions can 
 
 For hosted shell, say:
 
-> Use Sol-Pro with hosted shell for this task.
+> Use Sol-Pro_Terra with hosted shell for this task.
 
 Shell replaces Code Interpreter for that task, including follow-up steps. MCP connections are set up separately; tool search finds tools within the selected connections. Other chat plugins are not connected automatically: the chat can pass their relevant instructions and results.
 
 ## Set up your copy
 
-Follow the [API key setup guide](../../README.md#connect-your-api-key-for-sol-pro). This source is designed for private Sites hosting. A different host must authenticate users before allowing paid calls.
+Follow the [API key setup guide](../../README.md#connect-your-api-key-for-sol-pro_terra). This source is designed for private Sites hosting. A different host must authenticate users before allowing paid calls.
 
 Keep your key in private runtime settings, outside source files, plugin packages, and chat. This repository provides source and a connection template; it does not provide a ready-to-use hosted service. Check the connection after setting up a new deployment.
 
 ## Costs and checks
 
-Sol-Pro reports estimated model costs and tool activity. Tool and container charges may be additional; your OpenAI Platform billing record gives the final charge. Checking an existing response again does not start another model call.
+Sol-Pro_Terra reports estimated model costs and tool activity. Tool and container charges may be additional; your OpenAI Platform billing record gives the final charge. Checking an existing response again does not start another model call.
 
 The included checks use simulated API responses and incur no model charges. They check the configuration and response handling; a new deployment still needs its own connection check.
