@@ -20,7 +20,7 @@ The skill files are available to invited collaborators. The [Agensi storefront](
 
 ## Optional OpenAI plugins
 
-[Sol-Pro_Terra](plugins/sol-pro/) and [Astra-Pro](plugins/astra-pro/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro_Terra server](sol-pro/server/) and [Astra-Pro server](astra-pro/server/) implementations are included here.
+[Sol-Pro_Terra](plugins/sol-pro/) and [Astra-API](plugins/astra-pro/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro_Terra server](sol-pro/server/) and [Astra-API server](astra-pro/server/) implementations are included here.
 
 To use one during a review, name it in your request and specify its assignment. The main chat coordinates the review and forwards the relevant hypotheses, instructions and proof or code. Both plugins report response IDs and estimated model costs when available.
 
@@ -28,7 +28,7 @@ Sol-Pro_Terra defaults to GPT-6.2 Sol Pro at maximum effort. To use GPT-6.1 Terr
 
 ## API tools and setup
 
-Sol-Pro_Terra and Astra-Pro have the same default tools.
+Sol-Pro_Terra and Astra-API have the same default tools.
 
 Web search, image generation, Code Interpreter, computer use, and apply patch are available by default; the chat handles computer and editing actions. File search needs searchable files. Skills supply instructions. Request hosted shell explicitly; it replaces Code Interpreter and can use native skills. MCP and tool search need separate connection setup.
 
@@ -50,6 +50,8 @@ Codex handles the setup and supplies the key as `OPENAI_API_KEY`, which Sol-Pro_
 
 The test and later API calls are billed to the API project associated with your key.
 
-### Set up Astra-Pro
+### Set up Astra-API
+
+Astra-API uses GPT-6.3 Astra with `max` reasoning effort.
 
 Deploy your own private copy of the [server](astra-pro/server/) and configure its OpenAI API key in the deployment's secret settings. Follow the [plugin setup guide](plugins/astra-pro/) to connect your chat to it.

@@ -1,6 +1,8 @@
-# Astra-Pro server
+# Astra-API server
 
-Astra-Pro exposes MCP tools for research, proofs, and reviews with GPT-6.2 Astra in Pro mode at `max` reasoning effort.
+Astra-API exposes MCP tools for research, proofs, and reviews with GPT-6.3 Astra at `max` reasoning effort.
+
+The [Responses API](https://developers.openai.com/api/docs/models/gpt-6.3-astra) receives `gpt-6.3-astra` with `reasoning: {"effort":"max"}`. The existing `astra_pro_*` tool IDs and configuration names remain compatible with installed connections. Start a new request for work begun on an older model.
 
 ## Deploy your copy
 
@@ -10,7 +12,7 @@ Sites authenticates access to its private endpoint. If you deploy to a different
 
 ## Delegate work
 
-Select `@Astra-Pro` and include the task, relevant instructions, and sources. The chat can pass selected skills and relevant results from other plugins. Astra-Pro reports the response ID, status, available estimated model costs, and observed tool activity.
+Select `@Astra-API` and include the task, relevant instructions, and sources. The chat can pass selected skills and relevant results from other plugins. Astra-API reports the response ID, status, available estimated model costs, and observed tool activity.
 
 The default tools include web search, Code Interpreter, image generation, computer use, and apply patch. The calling chat carries out computer and patch actions and sends back their results. File search requires vector stores. An explicit hosted-shell request replaces Code Interpreter, and continuations preserve the original execution mode.
 

@@ -1,9 +1,9 @@
 ---
 name: astra-pro-cost-reporting
-description: "Use whenever Astra-Pro makes a GPT-6.2 Astra API call, so its cost is shown in the chat."
+description: "Use whenever Astra-API makes a GPT-6.3 Astra API call, so its cost is shown in the chat."
 ---
 
-# Report Astra-Pro call cost
+# Report Astra-API call cost
 
 After `astra_pro_start` or `astra_pro_continue`, use `astra_pro_get` as needed until that response reaches a final status. Report the response ID, final status, and `pricing.estimated_model_usd` in the chat. Label the amount **estimated model cost (USD)**. If that field is null or missing, say that the estimate is unavailable.
 

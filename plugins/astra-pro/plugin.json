@@ -1,18 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astra-pro",
-  "version": "1.0.1",
-  "description": "Call GPT-6.2 Astra in Pro mode with max reasoning effort.",
+  "version": "1.2.0",
+  "description": "Call GPT-6.3 Astra with max reasoning effort.",
   "author": {
     "name": "Leonardo De Carlo"
   },
-  "repository": "https://github.com/leodecarlo/OpenAI-Math-Tools",
+  "repository": "https://github.com/leodecarlo/AI-Math-Tools",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Astra-Pro",
-        "shortDescription": "Astra Pro research and review",
-        "longDescription": "Pass selected skills, sources, and mathematical work to GPT-6.2 Astra in Pro mode with max reasoning effort.",
+        "displayName": "Astra-API",
+        "shortDescription": "Research and review with GPT-6.3 Astra",
+        "longDescription": "Pass selected skills, sources, and mathematical work to GPT-6.3 Astra with max reasoning effort.",
         "developerName": "Leonardo De Carlo",
         "category": "Other",
         "capabilities": []
