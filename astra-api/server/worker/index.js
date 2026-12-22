@@ -16,10 +16,10 @@ const options = {
   api_skill_references: arr(item({ skill_id: str, version: str }, ["skill_id"])),
 };
 const tools = [
-  { name: "astra_pro_capabilities", description: "Read the Astra-API model, tool policy, configured MCP names, and whether its private API key is ready. No model call.", inputSchema: item({}), annotations: { readOnlyHint: true } },
-  { name: "astra_pro_start", description: "Start GPT-6.3 Astra with max reasoning effort. Supply selected skill instructions and relevant results from other plugins. Returns a response ID; use astra_pro_get to collect the answer. Code Interpreter is the default; set explicit_shell_request only for an explicit user request for hosted shell, which replaces Code Interpreter. Do not pass code_file_ids with shell.", inputSchema: item({ prompt: str, context: arr(contextItem), skills: arr(skillItem), ...options }, ["prompt"]), annotations: { readOnlyHint: false, openWorldHint: true } },
-  { name: "astra_pro_get", description: "Retrieve an API response by ID, including answer, status, usage, estimated model token charge, observed tool calls, and any pending computer, patch, or MCP approval calls.", inputSchema: item({ response_id: str }, ["response_id"]), annotations: { readOnlyHint: true } },
-  { name: "astra_pro_continue", description: "Continue an API response after the host has supplied actual computer screenshots, patch results, or MCP approval decisions. Preserves the execution mode of the previous response; returns a new response ID.", inputSchema: item({ response_id: str, outputs: arr({ type: "object" }), ...options }, ["response_id", "outputs"]), annotations: { readOnlyHint: false, openWorldHint: true } },
+  { name: "astra_api_capabilities", description: "Read the Astra-API model, tool policy, configured MCP names, and whether its private API key is ready. No model call.", inputSchema: item({}), annotations: { readOnlyHint: true } },
+  { name: "astra_api_start", description: "Start GPT-6.3 Astra with max reasoning effort. Supply selected skill instructions and relevant results from other plugins. Returns a response ID; use astra_api_get to collect the answer. Code Interpreter is the default; set explicit_shell_request only for an explicit user request for hosted shell, which replaces Code Interpreter. Do not pass code_file_ids with shell.", inputSchema: item({ prompt: str, context: arr(contextItem), skills: arr(skillItem), ...options }, ["prompt"]), annotations: { readOnlyHint: false, openWorldHint: true } },
+  { name: "astra_api_get", description: "Retrieve an API response by ID, including answer, status, usage, estimated model token charge, observed tool calls, and any pending computer, patch, or MCP approval calls.", inputSchema: item({ response_id: str }, ["response_id"]), annotations: { readOnlyHint: true } },
+  { name: "astra_api_continue", description: "Continue an API response after the host has supplied actual computer screenshots, patch results, or MCP approval decisions. Preserves the execution mode of the previous response; returns a new response ID.", inputSchema: item({ response_id: str, outputs: arr({ type: "object" }), ...options }, ["response_id", "outputs"]), annotations: { readOnlyHint: false, openWorldHint: true } },
 ];
 
 function fail(message) { throw new Error(message); }
@@ -37,9 +37,10 @@ function responseId(value) {
   return value;
 }
 function mcpConfig(env) {
-  if (!env.ASTRA_PRO_MCP_SERVERS_JSON) return {};
+  const configJSON = env.ASTRA_API_MCP_SERVERS_JSON ?? env.ASTRA_PRO_MCP_SERVERS_JSON;
+  if (!configJSON) return {};
   let config;
-  try { config = JSON.parse(env.ASTRA_PRO_MCP_SERVERS_JSON); } catch { fail("Owner MCP configuration is invalid JSON"); }
+  try { config = JSON.parse(configJSON); } catch { fail("Owner MCP configuration is invalid JSON"); }
   if (!config || typeof config !== "object" || Array.isArray(config)) fail("Owner MCP configuration must be an object");
   return config;
 }
@@ -169,7 +170,9 @@ function result(data, images = []) {
 }
 function errorResult(error) { return { content: [{ type: "text", text: String(error?.message || error).slice(0, 900) }], isError: true }; }
 async function call(name, args, env, request) {
-  if (name === "astra_pro_capabilities") return result({
+  // Support clients that cached the tool list before the rename.
+  if (typeof name === "string") name = name.replace(/^astra_pro_/, "astra_api_");
+  if (name === "astra_api_capabilities") return result({
     name: "Astra-API",
     model: MODEL, reasoning: REASONING, api_key_configured: Boolean(env.OPENAI_API_KEY),
     default_tools: ["web_search", "code_interpreter", "image_generation", "apply_patch", "computer"],
@@ -179,7 +182,7 @@ async function call(name, args, env, request) {
     plugin_handoff: "Pass other plugin results as context and selected skill instructions as skills. The API call does not inherit this chat's plugins.",
   });
   if (!request.headers.get("oai-authenticated-user-id")) fail("Authenticated Site caller required");
-  if (name === "astra_pro_start") {
+  if (name === "astra_api_start") {
     const mode = requestedShell(args) ? "hosted_shell" : "code_interpreter";
     const requestTools = selectedTools(args, env, mode);
     const { data, request_id } = await openai(env, "POST", "", {
@@ -190,12 +193,12 @@ async function call(name, args, env, request) {
     });
     const s = summary(data, request_id, mode, requestTools); return result(s.data, s.images);
   }
-  if (name === "astra_pro_get") {
+  if (name === "astra_api_get") {
     const { data, request_id } = await openai(env, "GET", "/" + encodeURIComponent(responseId(args.response_id)));
     if (data.model !== MODEL) fail("Response model does not match Astra-API");
     const s = summary(data, request_id); return result(s.data, s.images);
   }
-  if (name === "astra_pro_continue") {
+  if (name === "astra_api_continue") {
     const outputs = list(args.outputs, "outputs", 12);
     if (!outputs.length || outputs.some((x) => {
       if (!x || typeof x !== "object") return true;

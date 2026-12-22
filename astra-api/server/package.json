@@ -1,5 +1,5 @@
 {
-  "name": "astra-pro",
+  "name": "astra-api",
   "private": true,
   "type": "module",
   "scripts": {

@@ -20,7 +20,7 @@ The skill files are available to invited collaborators. The [Agensi storefront](
 
 ## Optional OpenAI plugins
 
-[Sol-Pro_Terra](plugins/sol-pro/) and [Astra-API](plugins/astra-pro/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro_Terra server](sol-pro/server/) and [Astra-API server](astra-pro/server/) implementations are included here.
+[Sol-Pro_Terra](plugins/sol-pro/) and [Astra-API](plugins/astra-api/) are separate integrations for explicitly delegating work to their configured OpenAI models. Each plugin's guide documents its model, tools and setup. Their [Sol-Pro_Terra server](sol-pro/server/) and [Astra-API server](astra-api/server/) implementations are included here.
 
 To use one during a review, name it in your request and specify its assignment. The main chat coordinates the review and forwards the relevant hypotheses, instructions and proof or code. Both plugins report response IDs and estimated model costs when available.
 
@@ -54,4 +54,4 @@ The test and later API calls are billed to the API project associated with your 
 
 Astra-API uses GPT-6.3 Astra with `max` reasoning effort.
 
-Deploy your own private copy of the [server](astra-pro/server/) and configure its OpenAI API key in the deployment's secret settings. Follow the [plugin setup guide](plugins/astra-pro/) to connect your chat to it.
+Deploy your own private copy of the [server](astra-api/server/) and configure its OpenAI API key in the deployment's secret settings. Follow the [plugin setup guide](plugins/astra-api/) to connect your chat to it.

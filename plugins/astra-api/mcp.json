@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "astra-pro": {
+    "astra-api": {
       "type": "streamable-http",
-      "url": "https://your-astra-pro-server.example/mcp"
+      "url": "https://your-astra-api-server.example/mcp"
     }
   }
 }
