@@ -6,7 +6,7 @@
   "author": {
     "name": "Leonardo De Carlo"
   },
-  "repository": "https://github.com/leodecarlo/AI-Math-Tools",
+  "repository": "https://github.com/AI-Tool-for-research/AI-Math-Tools",
   "extensions": {
     "com.openai": {
       "interface": {
