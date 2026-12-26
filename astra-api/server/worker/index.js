@@ -1,7 +1,7 @@
 const MODEL = "gpt-6.3-astra";
 const REASONING = { effort: "max" };
 const API = "https://api.openai.com/v1/responses";
-const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astra-API</title><meta name="description" content="Research and review with GPT-6.3 Astra at maximum reasoning effort."><style>body{font:16px system-ui,sans-serif;max-width:42rem;margin:12vh auto;padding:0 1.2rem;line-height:1.6;color:#1d2740}h1{font-size:2.2rem}</style></head><body><h1>Astra-API</h1><p>Private GPT-6.3 Astra tool with max reasoning effort.</p><p>Use the connected plugin in chat. It accepts selected skill instructions and material gathered from other plugins, and returns an API response ID for each call.</p><p>Code Interpreter is the default. An explicit hosted-shell request selects shell instead; both cannot be selected together.</p></body></html>`;
+const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Astra-API</title><meta name="description" content="Research and review with Astra at maximum reasoning effort."><style>body{font:16px system-ui,sans-serif;max-width:42rem;margin:12vh auto;padding:0 1.2rem;line-height:1.6;color:#1d2740}h1{font-size:2.2rem}</style></head><body><h1>Astra-API</h1><p>Astra uses maximum reasoning effort.</p><p>Use the connected plugin in chat. It accepts selected skill instructions and material gathered from other plugins, and returns an API response ID for each call.</p><p>Code Interpreter is the default. An explicit hosted-shell request selects shell instead; both cannot be selected together.</p></body></html>`;
 
 const item = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
 const str = { type: "string" };
@@ -17,7 +17,7 @@ const options = {
 };
 const tools = [
   { name: "astra_api_capabilities", description: "Read the Astra-API model, tool policy, configured MCP names, and whether its private API key is ready. No model call.", inputSchema: item({}), annotations: { readOnlyHint: true } },
-  { name: "astra_api_start", description: "Start GPT-6.3 Astra with max reasoning effort. Supply selected skill instructions and relevant results from other plugins. Returns a response ID; use astra_api_get to collect the answer. Code Interpreter is the default; set explicit_shell_request only for an explicit user request for hosted shell, which replaces Code Interpreter. Do not pass code_file_ids with shell.", inputSchema: item({ prompt: str, context: arr(contextItem), skills: arr(skillItem), ...options }, ["prompt"]), annotations: { readOnlyHint: false, openWorldHint: true } },
+  { name: "astra_api_start", description: "Start Astra with maximum reasoning effort. Supply selected skill instructions and relevant results from other plugins. Returns a response ID; use astra_api_get to collect the answer. Code Interpreter is the default; set explicit_shell_request only for an explicit user request for hosted shell, which replaces Code Interpreter. Do not pass code_file_ids with shell.", inputSchema: item({ prompt: str, context: arr(contextItem), skills: arr(skillItem), ...options }, ["prompt"]), annotations: { readOnlyHint: false, openWorldHint: true } },
   { name: "astra_api_get", description: "Retrieve an API response by ID, including answer, status, usage, estimated model token charge, observed tool calls, and any pending computer, patch, or MCP approval calls.", inputSchema: item({ response_id: str }, ["response_id"]), annotations: { readOnlyHint: true } },
   { name: "astra_api_continue", description: "Continue an API response after the host has supplied actual computer screenshots, patch results, or MCP approval decisions. Preserves the execution mode of the previous response; returns a new response ID.", inputSchema: item({ response_id: str, outputs: arr({ type: "object" }), ...options }, ["response_id", "outputs"]), annotations: { readOnlyHint: false, openWorldHint: true } },
 ];
@@ -146,7 +146,7 @@ function summary(data, requestId, selectedMode = null, requestedTools = null) {
     output_text: answer, pending_calls: pending, image_count: images.length, usage,
     pricing: {
       estimated_model_usd: estimatedModelCost,
-      rate_date: "2026-12-22", rate_basis: "GPT-6.3 Astra standard rates per million tokens are $8 for input, $0.40 for cached input, and $40 for output. Above 272,000 input tokens, the rates are $16, $0.80, and $60 respectively. Estimates exclude cache writes.",
+      rate_date: "2026-12-22", rate_basis: "Astra standard rates per million tokens are $8 for input, $0.40 for cached input, and $40 for output. Above 272,000 input tokens, the rates are $16, $0.80, and $60 respectively. Estimates exclude cache writes.",
       note: "Estimate only; unavailable for unsupported service tiers, reported cache writes, or missing usage; excludes container and other tool charges. The Platform billing record is authoritative.",
     },
     observed_tool_usage: {

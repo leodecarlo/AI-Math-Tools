@@ -12,10 +12,12 @@ async function rpc(method, params = {}, env = {}) {
   return (await response.json()).result;
 }
 
+const versionedModel = /\b(?:gpt[- ]?\d|(?:sol(?: pro)?|terra|astra)[ -]v?\d+\.\d+)/i;
 const originalFetch = globalThis.fetch;
 let sent;
 let overrideResponse = {};
-let previousModel = "gpt-6.3-astra";
+const astra = "gpt-6.3-astra";
+let previousModel = astra;
 let previousTools = [{ type: "code_interpreter" }];
 let posts = 0;
 globalThis.fetch = async (url, options) => {
@@ -37,10 +39,13 @@ globalThis.fetch = async (url, options) => {
 };
 try {
   const home = await handler.fetch(new Request("https://example.test/"), {});
-  assert.ok((await home.text()).includes("<h1>Astra-API</h1>"));
+  const page = await home.text();
+  assert.ok(page.includes("<h1>Astra-API</h1>"));
+  assert.doesNotMatch(page, versionedModel);
   const discovery = await rpc("server/discover");
   assert.deepEqual(discovery.supportedVersions, ["2026-07-28"]);
   const listed = await rpc("tools/list");
+  for (const tool of listed.tools) assert.doesNotMatch(tool.description, versionedModel);
   assert.deepEqual(listed.tools.map(t => t.name).sort(), [
     "astra_api_capabilities", "astra_api_continue", "astra_api_get", "astra_api_start",
   ]);
@@ -52,7 +57,7 @@ try {
   const capability = await rpc("tools/call", { name: "astra_api_capabilities", arguments: {} });
   assert.equal(capability.structuredContent.name, "Astra-API");
   assert.deepEqual(capability.structuredContent.reasoning, { effort: "max" });
-  assert.equal(capability.structuredContent.model, "gpt-6.3-astra");
+  assert.equal(capability.structuredContent.model, astra);
   assert.equal(capability.structuredContent.api_key_configured, false);
   assert.equal(capability.structuredContent.execution_policy.default, "code_interpreter");
   const started = await rpc("tools/call", {
@@ -71,7 +76,8 @@ try {
   assert.equal(started.structuredContent.request_id, "req_test123");
   assert.equal(started.structuredContent.output_text, "Checked result.");
   assert.equal(started.structuredContent.pricing.estimated_model_usd, 0.000272);
-  assert.equal(sent.model, "gpt-6.3-astra");
+  assert.doesNotMatch(started.structuredContent.pricing.rate_basis, versionedModel);
+  assert.equal(sent.model, astra);
   assert.deepEqual(sent.reasoning, { effort: "max" });
   assert.equal(sent.store, true);
   assert(sent.tools.some((tool) => tool.type === "code_interpreter"));
@@ -116,7 +122,7 @@ try {
   previousTools = shellTools;
   const continuedShell = await rpc("tools/call", { name: "astra_api_continue", arguments: { response_id: "resp_test12345678", outputs: [{ type: "computer_call_output", call_id: "call_123" }] } }, { OPENAI_API_KEY: "test-key" });
   assert.equal(continuedShell.structuredContent.execution_mode, "hosted_shell");
-  assert.equal(sent.model, "gpt-6.3-astra");
+  assert.equal(sent.model, astra);
   assert.deepEqual(sent.reasoning, { effort: "max" });
   assert(sent.tools.some((tool) => tool.type === "shell" && tool.environment.skills[0].skill_id === "skill_test"));
   assert(!sent.tools.some((tool) => tool.type === "code_interpreter"));

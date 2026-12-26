@@ -1,6 +1,6 @@
 ---
 name: astra-api-cost-reporting
-description: "Use whenever Astra-API makes a GPT-6.3 Astra API call, so its cost is shown in the chat."
+description: "Show the estimated cost in chat whenever Astra-API calls Astra."
 ---
 
 # Report Astra-API call cost

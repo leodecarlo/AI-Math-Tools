@@ -1,6 +1,6 @@
 # Sol-Pro_Terra server
 
-Sol-Pro_Terra defaults to GPT-6.2 Sol in Pro mode with maximum reasoning effort. Select GPT-6.1 Terra for high reasoning effort on a single request.
+Sol-Pro_Terra uses **Sol Pro** at maximum reasoning effort by default. Choose **Terra** for high reasoning effort on a single request.
 
 ## Use Sol-Pro_Terra
 
@@ -8,19 +8,14 @@ Select `@Sol-Pro_Terra`, describe your task, and name any skills or sources you 
 
 ## Select the model
 
-`sol_pro_start` accepts the following optional settings.
+Call `sol_pro_capabilities` to see which models your server supports. Use the following settings with `sol_pro_start`.
 
-| Argument | Behavior |
-| --- | --- |
-| `model: "gpt-6.2-sol"` | Default, Pro mode with maximum effort |
-| `model: "gpt-6.1-terra"` | High effort, without Pro mode |
-| `tools_disabled: true` | Text only, no API tools or tool-specific options |
+| Model | How to select it | Reasoning |
+| --- | --- | --- |
+| Sol Pro | Omit `model` | Pro mode, maximum effort |
+| Terra | Set `model` to the Terra ID in `supported_models` | High effort, without Pro mode |
 
-For a controlled text-only run, pass these arguments to `sol_pro_start`.
-
-```json
-{"prompt":"Return only OK.","model":"gpt-6.1-terra","tools_disabled":true}
-```
+For a text-only run with either model, set `tools_disabled` to `true` and omit tool-specific options. For example, to try Terra in chat, ask `@Sol-Pro_Terra` to use Terra with API tools disabled and reply only with “OK”.
 
 Check the returned model, effort and execution mode with `sol_pro_get`. Use `usage.total_tokens` for the total. Reasoning tokens are already part of output. The estimate uses the model's standard short-context [API rates](https://developers.openai.com/api/docs/pricing) and includes cache reads and writes when reported. Unsupported tiers or inputs over 272,000 tokens return an unavailable estimate.
 
@@ -43,6 +38,10 @@ Shell replaces Code Interpreter for that task, including follow-up steps. MCP co
 Follow the [API key setup guide](../../README.md#connect-your-api-key-for-sol-pro_terra). This source is designed for private Sites hosting. A different host must authenticate users before allowing paid calls.
 
 Keep your key in private runtime settings, outside source files, plugin packages, and chat. This repository provides source and a connection template; it does not provide a ready-to-use hosted service. Check the connection after setting up a new deployment.
+
+## Update your copy
+
+The server typically uses the latest compatible versions of Sol Pro and Terra. [Updates](../../README.md#model-updates) are not automatic. Update the plugin and redeploy the server with the latest code. Check the result with `sol_pro_capabilities`.
 
 ## Costs and checks
 

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sol-pro",
   "version": "1.1.1",
-  "description": "Call GPT-6.2 Sol Pro at maximum effort or choose GPT-6.1 Terra at high effort.",
+  "description": "Call Sol Pro at maximum effort or choose Terra at high effort.",
   "author": {
     "name": "Leonardo De Carlo"
   },
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "Sol-Pro_Terra",
         "shortDescription": "Sol Pro or Terra for research and review",
-        "longDescription": "Pass selected skills, sources, and mathematical work to GPT-6.2 Sol Pro by default or GPT-6.1 Terra on request.",
+        "longDescription": "Pass selected skills, sources, and mathematical work to Sol Pro by default or Terra on request.",
         "developerName": "Leonardo De Carlo",
         "category": "Other",
         "capabilities": []

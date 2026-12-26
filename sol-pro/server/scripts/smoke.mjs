@@ -12,10 +12,12 @@ async function rpc(method, params = {}, env = {}) {
   return (await response.json()).result;
 }
 
+const versionedModel = /\b(?:gpt[- ]?\d|(?:sol(?: pro)?|terra|astra)[ -]v?\d+\.\d+)/i;
 const originalFetch = globalThis.fetch;
 let sent;
 let overrideResponse = {};
-let previousModel = "gpt-6.2-sol";
+const sol = "gpt-6.2-sol";
+let previousModel = sol;
 const sampleUsage = { input_tokens: 4, output_tokens: 6 };
 let previousTools = [{ type: "code_interpreter" }];
 let posts = 0;
@@ -37,12 +39,17 @@ globalThis.fetch = async (url, options) => {
   }), { status: 200, headers: { "content-type": "application/json", "x-request-id": "req_test123" } });
 };
 try {
+  const home = await handler.fetch(new Request("https://example.test/"), {});
+  const page = await home.text();
+  assert.ok(page.includes("<h1>Sol-Pro_Terra</h1>"));
+  assert.doesNotMatch(page, versionedModel);
   const discovery = await rpc("server/discover");
   assert.deepEqual(discovery.supportedVersions, ["2026-07-28"]);
   const listed = await rpc("tools/list");
+  for (const tool of listed.tools) assert.doesNotMatch(tool.description, versionedModel);
   assert(listed.tools.some((tool) => tool.name === "sol_pro_start"));
   const capability = await rpc("tools/call", { name: "sol_pro_capabilities", arguments: {} });
-  assert.equal(capability.structuredContent.model, "gpt-6.2-sol");
+  assert.equal(capability.structuredContent.model, sol);
   assert.equal(capability.structuredContent.api_key_configured, false);
   assert.equal(capability.structuredContent.execution_policy.default, "code_interpreter");
   const started = await rpc("tools/call", {
@@ -58,7 +65,7 @@ try {
   assert.equal(started.structuredContent.request_id, "req_test123");
   assert.equal(started.structuredContent.output_text, "Checked result.");
   assert.equal(started.structuredContent.pricing.estimated_model_usd, 0.000068);
-  assert.equal(sent.model, "gpt-6.2-sol");
+  assert.equal(sent.model, sol);
   assert.deepEqual(sent.reasoning, { mode: "pro", effort: "max" });
   assert.equal(sent.store, true);
   assert(sent.tools.some((tool) => tool.type === "code_interpreter"));
@@ -101,7 +108,7 @@ try {
   };
   const continuedShell = await rpc("tools/call", followUp, testEnv);
   assert.equal(sent.previous_response_id, responseId);
-  assert.equal(sent.model, "gpt-6.2-sol");
+  assert.equal(sent.model, sol);
   assert.deepEqual(sent.reasoning, { mode: "pro", effort: "max" });
   assert.equal(continuedShell.structuredContent.execution_mode, "hosted_shell");
   assert(sent.tools.some((tool) => tool.type === "shell" && tool.environment.skills[0].skill_id === "skill_test"));
@@ -114,7 +121,7 @@ try {
     assert.match(wrongModel.content[0].text, /model does not match/);
   }
   assert.equal(posts, beforeWrongModel);
-  previousModel = "gpt-6.2-sol";
+  previousModel = sol;
   previousTools = [{ type: "code_interpreter" }];
   const badSwitch = await rpc("tools/call", { name: "sol_pro_continue", arguments: { response_id: "resp_test12345678", explicit_shell_request: "use shell", outputs: [{ type: "computer_call_output", call_id: "call_123" }] } }, { OPENAI_API_KEY: "test-key" });
   assert.equal(badSwitch.isError, true);
@@ -161,7 +168,7 @@ try {
     previousTools = sent.tools;
     const continued = await rpc("tools/call", { name: "sol_pro_continue", arguments: { response_id: "resp_test12345678", outputs: [{ type: "mcp_approval_response", approval_request_id: "mcpr_test", approve: true }] } }, mcpEnv);
     assert.equal(continued.structuredContent.execution_mode, mode);
-    assert.equal(sent.model, "gpt-6.2-sol");
+    assert.equal(sent.model, sol);
     assert(sent.tools.some((tool) => tool.type === "file_search"));
     assert(sent.tools.some((tool) => tool.type === "mcp"));
     assert(!sent.tools.some((tool) => tool.type === (mode === "hosted_shell" ? "code_interpreter" : "shell")));
@@ -173,8 +180,8 @@ try {
   const terra = "gpt-6.1-terra";
   const startSchema = listed.tools.find((tool) => tool.name === "sol_pro_start").inputSchema;
   assert.deepEqual(startSchema.required, ["prompt"]);
-  assert.deepEqual(startSchema.properties.model.enum, ["gpt-6.2-sol", terra]);
-  assert.equal(startSchema.properties.model.default, "gpt-6.2-sol");
+  assert.deepEqual(startSchema.properties.model.enum, [sol, terra]);
+  assert.equal(startSchema.properties.model.default, sol);
   assert.equal(startSchema.properties.tools_disabled.default, false);
   assert.deepEqual(capability.structuredContent.supported_models[1], { model: terra, reasoning: { effort: "high" } });
   const start = (options) => rpc("tools/call", {
@@ -211,18 +218,18 @@ try {
   assert.deepEqual(sent.reasoning, { effort: "high" });
   assert.equal(sent.previous_response_id, responseId);
   const beforeSwitch = posts;
-  assert.equal((await rpc("tools/call", { ...followUp, arguments: { ...followUp.arguments, model: "gpt-6.2-sol" } }, testEnv)).isError, true);
+  assert.equal((await rpc("tools/call", { ...followUp, arguments: { ...followUp.arguments, model: sol } }, testEnv)).isError, true);
   assert.equal(posts, beforeSwitch);
   overrideResponse = { usage: { input_tokens: 1000, output_tokens: 25, input_tokens_details: {
     cached_tokens: 100, cache_write_tokens: 500, cache_write_tokens_details: { ttl_12h_tokens: 200, ttl_30m_tokens: 300 },
   }}};
   assert.equal((await start({ model: terra })).structuredContent.pricing.estimated_model_usd, 0.001405);
   assert.equal((await start({})).structuredContent.pricing.estimated_model_usd, 0.00281);
-  assert.equal(sent.model, "gpt-6.2-sol");
+  assert.equal(sent.model, sol);
   assert.deepEqual(sent.reasoning, { mode: "pro", effort: "max" });
   overrideResponse = { service_tier: "unsupported" };
   assert.equal((await start({ model: terra })).structuredContent.pricing.estimated_model_usd, null);
-  overrideResponse = { model: "gpt-6.2-sol" };
+  overrideResponse = { model: sol };
   assert.equal((await start({ model: terra })).isError, true);
   console.log("Sol-Pro MCP smoke checks passed.");
 } finally {

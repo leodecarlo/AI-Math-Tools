@@ -2,14 +2,22 @@
 
 This portable package connects your chat to your own Sol-Pro_Terra service. For everyday use, select `@Sol-Pro_Terra` and describe the work. See the [main guide](../../README.md) for setup, available tools, and examples.
 
-Sol is the default. To run a text-only trial, ask `@Sol-Pro_Terra` to use Terra 6.1 at high effort with API tools disabled. The corresponding `sol_pro_start` arguments are `model: "gpt-6.1-terra"` and `tools_disabled: true`. Omit both to use GPT-6.2 Sol Pro at maximum effort with its usual tools. Use `sol_pro_get` to retrieve usage and the cost estimate.
+**Sol Pro** runs at maximum reasoning effort by default. You can choose **Terra** at high effort for a single task. For a text-only trial, try this request.
 
-Ask explicitly for hosted shell when needed; it replaces Code Interpreter for that task. MCP connections need separate setup.
+> `@Sol-Pro_Terra` Use Terra with API tools disabled. Check the following proof.
 
-To prepare your copy:
+See the [server guide](../../sol-pro/server/#select-the-model) for the corresponding `sol_pro_start` settings. Use `sol_pro_get` to retrieve usage and the cost estimate.
+
+Ask explicitly for hosted shell when needed. It replaces Code Interpreter for that task. MCP connections need separate setup.
+
+## Set up your copy
 
 1. Set up your private service from the [server source](../../sol-pro/server/).
 2. Replace the example connection address in `mcp.json` with your service address and configure authentication.
 3. Install the configured package. If you use Sites, let Sites create the connected plugin.
 
-The package includes cost reporting. A new deployment still needs its connection checked; this public copy contains no private service address or credentials.
+Check the connection after deployment. The public package includes cost reporting and contains no private service address or credentials.
+
+## Updates
+
+The plugin typically uses the latest compatible versions of Sol Pro and Terra. [Updates](../../README.md#model-updates) are not automatic. Update your copy of the plugin and redeploy the [server](../../sol-pro/server/) to use the new models. Keep your existing connection settings.
