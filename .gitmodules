@@ -1,0 +1,4 @@
+[submodule "AI-Math-Tools-source"]
+	path = AI-Math-Tools-source
+	url = https://github.com/AI-Tools-for-Research/AI-Math-Tools-source.git
+	branch = main
